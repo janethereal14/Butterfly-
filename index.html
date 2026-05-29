@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Memories</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Pinyon+Script&family=Montserrat:wght@300;400&display=swap');
+
+        :root {
+            --purple-glow: rgba(186, 104, 200, 0.4);
+            --text-dark: #2c2c2c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Background Glitters Canvas */
+        #glitterCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        /* Page Layout */
+        .page {
+            position: relative;
+            width: 100vw;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        /* --- PAGE 1 --- */
+        #page1 {
+            background-color: #ffffff;
+            height: 100vh;
+        }
+
+        .red-button {
+            width: 140px;
+            height: 140px;
+            background: radial-gradient(circle, #ff3b30, #b30000);
+            border: 5px solid #fff;
+            border-radius: 50%;
+            color: #fff;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(179, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            user-select: none;
+            animation: pulse 2s infinite;
+        }
+
+        .red-button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 30px rgba(179, 0, 0, 0.6);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.5); }
+            70% { box-shadow: 0 0 0 20px rgba(211, 47, 47, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
+        }
+
+        /* --- INTERACTIVE SECTIONS --- */
+        .content-section {
+            display: none;
+            background: linear-gradient(to bottom, #ffffff, #fcfaff);
+        }
+
+        .butterfly-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* --- PAGE 2 --- */
+        .fade-para {
+            max-width: 700px;
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+            z-index: 10;
+        }
+
+        .fade-para.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .butterfly-btn-wrapper {
+            margin-top: 40px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            z-index: 20;
+            opacity: 0;
+            transition: opacity 1s ease 0.5s;
+        }
+
+        .butterfly-btn-wrapper.visible {
+            opacity: 1;
+        }
+        .sitting-butterfly {
+            width: 50px;
+            height: 50px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32,24 C26,10 10,12 14,26 C16,32 26,36 32,44 C38,36 48,32 50,26 C54,12 38,10 32,24 Z" fill="%239c27b0" opacity="0.6"/></svg>') no-repeat center;
+            animation: wingFlutter 0.3s infinite alternate;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: 2px solid #9c27b0;
+            padding: 12px 35px;
+            border-radius: 25px;
+            color: #9c27b0;
+            font-family: 'Cinzel', serif;
+            font-size: 15px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            background: rgba(255,255,255,0.8);
+            transition: all 0.3s;
+        }
+        .action-btn:hover {
+            background: #9c27b0;
+            color: #fff;
+        }
+
+        @keyframes wingFlutter {
+            from { transform: scaleX(0.4); }
+            to { transform: scaleX(1); }
+        }
+
+        /* --- PAGE 3 --- */
+        .gallery-title {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 55px;
+            color: #6a1b9a;
+            text-align: center;
+            margin-bottom: 5px;
+            z-index: 10;
+        }
+
+        .gallery-subtitle {
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 50px;
+            z-index: 10;
+        }
+
+        .clickable-butterfly-route {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 60px;
+            z-index: 20;
+            flex-wrap: wrap;
+        }
+
+        .target-butterfly {
+            width: 60px;
+            height: 60px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            animation: wingFlutter 0.4s infinite alternate, floatTarget 3s infinite ease-in-out;
+        }
+        .target-butterfly:hover {
+            transform: scale(1.2);
+        }
+
+        @keyframes floatTarget {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .photo-stream {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 600px;
+            z-index: 10;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 15px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            width: 100%;
+            display: none;
+            opacity: 0;
+            transform: translateY(-40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            text-align: center;
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        .photo-card p {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #555;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        /* --- PAGE 4 --- */
+        .final-butterfly-track {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .gorgeous-butterfly {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            left: calc(50% - 90px);
+            bottom: -200px;
+            transition: bottom 6s cubic-bezier(0.25, 1, 0.5, 1);
+            z-index: 6;
+        }
+
+        .elegant-card {
+            border: 1px solid rgba(156, 39, 176, 0.2);
+            padding: 40px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            max-width: 650px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(156, 39, 176, 0.05);
+            z-index: 10;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 2s ease 2s;
+        }
+
+        .elegant-card.reveal {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .final-para {
+            font-size: 16px;
+            line-height: 2;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+  }
+  .bold-love {
+            font-family: 'Cinzel', serif;
+            font-size: 40px;
+            font-weight: 700;
+            color: #4a148c;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="glitterCanvas"></canvas>
+
+    <audio id="bgMusic" src="music.mp3" loop></audio>
+
+    <section class="page" id="page1">
+        <div class="red-button" id="startBtn">touch<br>me<br>dear</div>
+    </section>
+
+    <div class="content-section" id="mainContent">
+        
+        <section class="page" id="page2">
+            <div class="butterfly-container" id="p2Butterflies"></div>
+            
+            <div class="fade-para">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Requesting gorgeous aesthetics that wrap your memories beautifully inside an absolute dreamscape.</div>
+            
+            <div class="fade-para">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</div>
+            
+            <div class="fade-para">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Every text slowly reveals itself as you venture further down the page.</div>
+
+            <div class="butterfly-btn-wrapper" id="p2Next">
+                <div class="sitting-butterfly"></div>
+                <button class="action-btn" onclick="scrollToPage('page3')">memories</button>
+            </div>
+        </section>
+
+        <section class="page" id="page3">
+            <div class="butterfly-container" id="p3Butterflies"></div>
+
+            <h1 class="gallery-title">our memories that I cherish</h1>
+            <p class="gallery-subtitle">touch the butterflies to reveal</p>
+
+            <div class="clickable-butterfly-route">
+                <svg class="target-butterfly" data-target="1" viewBox="0 0 64 64"><path d="M32,24 C26,10 10,12 14,26 C16,32 26,36 32,44 C38,36 48,32 50,26 C54,12 38,10 32,24 Z" fill="#9c27b0" opacity="0.8"/></svg>
+                <svg class="target-butterfly" data-target="2" viewBox="0 0 64 64"><path d="M32,24 C26,10 10,12 14,26 C16,32 26,36 32,44 C38,36 48,32 50,26 C54,12 38,10 32,24 Z" fill="#ab47bc" opacity="0.8"/></svg>
+                <svg class="target-butterfly" data-target="3" viewBox="0 0 64 64"><path d="M32,24 C26,10 10,12 14,26 C16,32 26,36 32,44 C38,36 48,32 50,26 C54,12 38,10 32,24 Z" fill="#8e24aa" opacity="0.8"/></svg>
+                <svg class="target-butterfly" data-target="4" viewBox="0 0 64 64"><path d="M32,24 C26,10 10,12 14,26 C16,32 26,36 32,44 C38,36 48,32 50,26 C54,12 38,10 32,24 Z" fill="#ba68c8" opacity="0.8"/></svg>
+                <svg class="target-butterfly" data-target="5" viewBox="0 0 64 64"><path d="M32,24 C26,10 10,12 14,26 C16,32 26,36 32,44 C38,36 48,32 50,26 C54,12 38,10 32,24 Z" fill="#7b1fa2" opacity="0.8"/></svg>
+            </div>
+
+            <div class="photo-stream">
+                <div class="photo-card" id="card1">
+                    <img src="photo1.jpg" alt="Memory 1">
+                    <p>The first sparkle of light that brought us closer.<br>An unforgettable day framed in time.</p>
+                </div>
+                <div class="photo-card" id="card2">
+                    <img src="photo2.jpg" alt="Memory 2">
+                    <p>Silly moments combined with laughter.<br>Where hours melted away effortlessly.</p>
+                </div>
+                <div class="photo-card" id="card3">
+                    <img src="photo3.jpg" alt="Memory 3">
+                    <p>Quiet getaways where nature listened.<br>A deep serenity we built together.</p>
+                </div>
+                <div class="photo-card" id="card4">
+                    <img src="photo4.jpg" alt="Memory 4">
+                    <p>Celebrations of milestones small and grand.<br>Hand in hand through every horizon.</p>
+                </div>
+                <div class="photo-card" id="card5">
+                    <img src="photo5.jpg" alt="Memory 5">
+                    <p>The shared glances that needed no words.<br>Forever etched inside my heart.</p>
+                </div>
+            </div>
+
+            <div class="butterfly-btn-wrapper" id="p3Next">
+                <div class="sitting-butterfly"></div>
+                <button class="action-btn" onclick="revealPage4()">touch here</button>
+            </div>
+        </section>
+
+        <section class="page" id="page4">
+            <div class="final-butterfly-track">
+                <svg class="gorgeous-butterfly" id="grandButterfly" viewBox="0 0 64 64">
+                    <path d="M32,28 C22,4 2,8 8,28 C12,38 26,42 32,54 C38,42 52,38 56,28 C62,8 42,4 32,28 Z" fill="#4a148c" opacity="0.75"/>
+                    <path d="M32,28 C26,10 10,12 14,26 C16,32 26,36 32,44 C38,36 48,32 50,26 C54,12 38,10 32,28 Z" fill="#ba68c8" opacity="0.6"/>
+                </svg>
+            </div>
+
+            <div class="elegant-card" id="finalCard">
+                <p class="final-para">You are my today and all of my tomorrows. Like a butterfly traversing through skies, my love gracefully circles back directly to your heart. Beautiful, bright, and glittering infinitely.</p>
+                <h1 class="bold-love">I love you forever</h1>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- GLOBAL CANVAS GLITTER ENGINE ---
+        const canvas = document.getElementById('glitterCanvas');
+        const ctx = canvas.getContext('2d');
+        let glitters = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Glitter {
+            constructor(x, y, dynamic = false) {
+                this.x = x || Math.random() * canvas.width;
+                this.y = y || Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedX = Math.random() * 1 - 0.5;
+                this.speedY = Math.random() * 1 + 0.5;
+                this.alpha = Math.random();
+                this.fadeSpeed = Math.random() * 0.02 + 0.005;
+                this.dynamic = dynamic;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (!this.dynamic) {
+                    this.alpha -= this.fadeSpeed;
+                    if (this.alpha <= 0) {
+                        this.y = 0;
+                        this.x = Math.random() * canvas.width;
+                        this.alpha = Math.random();
+                    }
+                } else {
+                    this.alpha -= 0.015;
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = `hsla(${280 + Math.random()*40}, 80%, 75%, ${this.alpha})`;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = "#e040fb";
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for(let i=0; i<60; i++) { glitters.push(new Glitter()); }
+
+        function animateGlitters() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            glitters.forEach((g, index) => {
+                g.update();
+                g.draw();
+                if(g.dynamic && g.alpha <= 0) glitters.splice(index, 1);
+            });
+            requestAnimationFrame(animateGlitters);
+        }
+        animateGlitters();
+
+
+        // --- INTERACTIVE SYSTEM LOGIC ---
+        const startBtn = document.getElementById('startBtn');
+        const mainContent = document.getElementById('mainContent');
+        const bgMusic = document.getElementById('bgMusic');
+
+        startBtn.addEventListener('click', () => {
+            bgMusic.play().catch(e => console.log("Audio play gesture required."));
+            
+            mainContent.style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('page2').scrollIntoView({ behavior: 'smooth' });
+                initializeButterflies('p2Butterflies', 6);
+                initializeButterflies('p3Butterflies', 6);
+                checkScrollVisibility();
+            }, 100);
+        });
+
+        function scrollToPage(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+
+        // --- REAL TIME FLOATING BUTTERFLIES LOGIC ---
+        function initializeButterflies(containerId, count) {
+            const container = document.getElementById(containerId);
+            for(let i=0; i<count; i++) {
+                const b = document.createElement('div');
+                b.style.position = 'absolute';
+                b.style.width = '40px';
+                b.style.height = '40px';
+                b.style.background = 'url(\'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32,24 C26,10 10,12 14,26 C16,32 26,36 32,44 C38,36 48,32 50,26 C54,12 38,10 32,24 Z" fill="%23b388ff" opacity="0.45"/></svg>\') no-repeat center';
+                b.style.backgroundSize = 'contain';
+                
+                let posX = Math.random() * 90;
+                let posY = Math.random() * 90;
+                b.style.left = posX + '%';
+                b.style.top = posY + '%';
+                
+                b.style.animation = `wingFlutter 0.25s infinite alternate, floatX ${8 + Math.random()*6}s infinite ease-in-out`;
+                container.appendChild(b);
+            }
+        }
+              // --- PAGE 2 SCROLL FADE IN ---
+        const paragraphs = document.querySelectorAll('.fade-para');
+        const p2Next = document.getElementById('p2Next');
+
+        function checkScrollVisibility() {
+            paragraphs.forEach((p) => {
+                const rect = p.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.85) {
+                    p.classList.add('visible');
+                }
+            });
+
+            const p2Rect = document.getElementById('page2').getBoundingClientRect();
+            if(p2Rect.bottom < window.innerHeight * 1.2) {
+                p2Next.classList.add('visible');
+            }
+        }
+        window.addEventListener('scroll', checkScrollVisibility);
+
+
+        // --- PAGE 3 TAP INTERACTIVITY ---
+        const targets = document.querySelectorAll('.target-butterfly');
+        let activatedCards = 0;
+
+        targets.forEach(t => {
+            t.addEventListener('click', function() {
+                const targetId = this.getAttribute('data-target');
+                const targetCard = document.getElementById(`card${targetId}`);
+                
+                if(targetCard.style.display !== 'block') {
+                    targetCard.style.display = 'block';
+                    setTimeout(() => {
+                        targetCard.style.opacity = '1';
+                        targetCard.style.transform = 'translateY(0)';
+                        targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 50);
+                    
+                    this.style.opacity = '0.3';
+                    activatedCards++;
+                    
+                    if(activatedCards >= 5) {
+                        document.getElementById('p3Next').classList.add('visible');
+                    }
+                }
+            });
+        });             
+      // --- PAGE 4 CINEMATIC GRAND BUTTERFLY ---
+        function revealPage4() {
+            scrollToPage('page4');
+            const grandB = document.getElementById('grandButterfly');
+            const finalCard = document.getElementById('finalCard');
+
+            setTimeout(() => {
+                grandB.style.bottom = '110%';
+                
+                let trackTimer = setInterval(() => {
+                    let bRect = grandB.getBoundingClientRect();
+                    if(bRect.top > 0 && bRect.top < window.innerHeight) {
+                        for(let k=0; k<5; k++) {
+                            glitters.push(new Glitter(bRect.left + 90 + (Math.random()*40-20), bRect.top + 90, true));
+                        }
+                    } else {
+                        clearInterval(trackTimer);
+                    }
+                }, 50);
+
+                finalCard.classList.add('reveal');
+            }, 600);
+        }
+    </script>
+</body>
+</html>
